@@ -7,6 +7,9 @@
 - name: Make persistent
   ansible.builtin.raw: lbu commit
 
+- name: Specify backup files limit
+  ansible.builtin.raw: sed -E -e "s/#* *BACKUP_LIMIT=.*/BACKUP_LIMIT={{ diskless_alpine__backup_limit }}/" -i /etc/lbu/lbu.conf
+
 - name: Reboot target system into installed diskless environment
   ansible.builtin.raw: reboot
   failed_when: false

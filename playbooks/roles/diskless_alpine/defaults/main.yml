@@ -4,3 +4,5 @@ diskless_alpine__disk: /dev/mmcblk0
 diskless_alpine__disk_partition: "{{ diskless_alpine__disk }}p1"
 
 diskless_alpine__timezone: America/Chicago
+
+diskless_alpine__backup_limit: 3
