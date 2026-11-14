@@ -1,0 +1,23 @@
+- name: Run updates
+  become: true
+  block:
+    - name: Run system updates
+      ansible.builtin.apk:
+        update_cache: true
+        upgrade: true
+    - name: Check if reboot required
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_flag_file
+
+- name: Reboot system
+  become: true
+  when: reboot_flag_file.stat.exists
+  block:
+    - name: Reboot system
+      when: not reboot_controller
+      ansible.builtin.reboot:
+    - name: Reboot system (shell)
+      when: reboot_controller
+      ansible.builtin.shell:
+        cmd: reboot now

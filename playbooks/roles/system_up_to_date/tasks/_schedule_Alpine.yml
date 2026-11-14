@@ -1,0 +1,12 @@
+- name: Create scheduled job to run updates weekly
+  become: true
+  ansible.builtin.cron:
+    name: system-updater
+    user: root
+    minute: '0'
+    hour: '{{ update_job_hour }}'
+    day: '*'
+    month: '*'
+    weekday: '{{ update_job_weekday | lower }}'
+    job: '/root/.local/bin/ansible-playbook {{ update_job_git_repo_path }}/plbk__system_up_to_date.yml'
+    state: present

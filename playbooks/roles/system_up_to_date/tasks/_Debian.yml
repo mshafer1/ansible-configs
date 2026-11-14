@@ -1,17 +1,17 @@
 - name: Run updates
-  become: yes
+  become: true
   block:
     - name: Run system updates
       ansible.builtin.apt:
         upgrade: '{{ system_up_to_date__upgrade_mode }}'
-        update_cache: yes
-        autoremove: yes
+        update_cache: true
+        autoremove: true
     - name: Check if reboot required 
       ansible.builtin.stat:
         path: /var/run/reboot-required
       register: reboot_flag_file
 - name: Reboot system
-  become: yes
+  become: true
   when: reboot_flag_file.stat.exists
   block:
     - name: Update grub config

@@ -3,5 +3,5 @@ update_job_hour: 6
 update_job_weekday: SUN
 update_job_timezone: America/Chicago
 reboot_controller: False
-grub_handled: True
+grub_handled: False
 system_up_to_date__upgrade_mode: safe
