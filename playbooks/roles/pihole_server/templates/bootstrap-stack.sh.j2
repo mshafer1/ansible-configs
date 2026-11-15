@@ -110,4 +110,7 @@ fi
 echo "==> Launching remaining sidecar containers..."
 docker compose up -d
 
+echo "==> Configuring Pi-hole initial lists..."
+docker compose exec -T pihole sh /usr/local/bin/configure-lists.sh
+
 echo "==> Bootstrap complete! Sidecar configured and running."

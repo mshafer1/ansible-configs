@@ -32,6 +32,7 @@ services:
       - FTLCONF_dns_upstreams={{ pihole_server__upstream_dns }}
     volumes:
       - './etc-pihole:/etc/pihole'
+      - './_pihole_initial_lists.sh:/usr/local/bin/configure-lists.sh:ro'
     restart: unless-stopped
 {% if pihole_server__include_admin_side_car %}
   sidecar:
