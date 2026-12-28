@@ -4,6 +4,9 @@
 - name: Check for XZ CVE
   ansible.builtin.include_tasks: check_for_cve.yml
 
+- name: Require at least TLS 1.3
+  ansible.builtin.include_tasks: require_tls_1_3.yml
+
 - name: Firewall configs (firewalld)
   become: true
   when: use_firewalld | bool

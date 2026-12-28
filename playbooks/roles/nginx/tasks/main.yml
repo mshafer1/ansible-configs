@@ -35,7 +35,7 @@
             listen 443 default_server;
             ssl_certificate /etc/certs/example.pem;
             ssl_certificate_key /etc/certs/example.key;
-            ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
+            ssl_protocols TLSv1.3;
             return 444;
         }
     force: yes

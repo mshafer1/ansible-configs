@@ -1,0 +1,21 @@
+- name: Identify nginx configuration files that set ssl_protocol
+  ansible.builtin.find:
+    paths: /etc/nginx
+    patterns: '*.conf'
+    recurse: yes
+  register: nginx_conf_files
+
+- name: Identify nginx configuration files that set ssl_protocol
+  ansible.builtin.find:
+    paths: /etc/nginx/sites-enabled
+    patterns: '*'
+    recurse: yes
+  register: nginx_conf_files_sites_enabled
+
+- name: Ensure ssl_protocol is set to at least TLS 1.3
+  ansible.builtin.lineinfile:
+    path: "{{ item.path }}"
+    regexp: '^(\s*)ssl_protocols\s+TLSv'
+    line: '\1ssl_protocols TLSv1.3;'
+    backrefs: true # makes it not insert if not found
+  with_items: "{{ nginx_conf_files.files + nginx_conf_files_sites_enabled.files }}"
