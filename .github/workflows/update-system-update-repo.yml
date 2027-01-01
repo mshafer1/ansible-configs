@@ -1,10 +1,10 @@
 on:
-    push:
-      branches:
-        - main
-      paths:
-        - playbooks/roles/system_up_to_date/**
-        - .github/workflows/update-system-update-repo.yml
+    # push:
+    #   branches:
+    #     - main
+    #   paths:
+    #     - playbooks/roles/system_up_to_date/**
+    #     - .github/workflows/update-system-update-repo.yml
     workflow_dispatch:
 
 jobs:
