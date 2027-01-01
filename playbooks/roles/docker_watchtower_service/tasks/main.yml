@@ -1,3 +1,7 @@
+- name: 'Watchtower is dead :('
+  ansible.builtin.fail:
+    msg: "Watchtower is dead :("
+
 - name: Tempalte services file
   become: true
   block:

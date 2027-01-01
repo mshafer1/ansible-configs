@@ -23,30 +23,18 @@
       update_cache: true
       cache_valid_time: '{{ 3600 * 24 }}'
 
-- name: install Docker
-  become: true
-  block:
-  - name: Add Docker GPG apt Key
-    apt_key:
-      url: https://download.docker.com/linux/ubuntu/gpg
-      state: present
+- name: Run task on Ubuntu versions older than 26.04
+  ansible.builtin.debug:
+    msg: "This host is running Ubuntu {{ ansible_distribution_version }}, which is older than 26.04."
+  when:
+    - ansible_distribution == "Ubuntu"
+    - ansible_distribution_version.split(".")[0] | int < 26
+  register: ubuntu_version_check
 
-  - name: Add Docker Repository
-    apt_repository:
-      repo: deb https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable
-    register: repo_updated
-  
-  - name: Update cache
-    when: repo_updated.changed
-    apt:
-      update_cache: true
+- name: Include apt_key based method
+  ansible.builtin.include_tasks: _debian_older_method.yml
+  when: ubuntu_version_check is defined and ubuntu_version_check.changed
 
-  - name: install docker-ce and related
-    apt:
-      pkg:
-        - docker-ce
-        - docker-ce-cli
-        - containerd.io
-        - docker-buildx-plugin 
-        - docker-compose-plugin
-      state: latest
+- name: Include Docker installation for newer Ubuntu versions
+  ansible.builtin.include_tasks: _debian_newer_method.yml
+  when: ubuntu_version_check is not defined or not ubuntu_version_check.changed

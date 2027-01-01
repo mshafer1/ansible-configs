@@ -1,0 +1,6 @@
+- name: Ensure requirements are installed
+  ansible.builtin.package:
+    name:
+      - docker
+      - docker-cli-compose
+    state: present

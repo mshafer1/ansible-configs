@@ -1,0 +1,55 @@
+- name: install docker-ce and related
+  become: true
+  block:
+    - name: Install Docker prerequisites
+      ansible.builtin.apt:
+        pkg:
+          - ca-certificates
+        state: latest
+
+    - name: Ensure Docker apt keyring directory exists
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+        owner: root
+        group: root
+
+    - name: Download Docker GPG key
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: '0644'
+        owner: root
+        group: root
+        force: true
+
+    - name: Add Docker repository source
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/docker.sources
+        mode: '0644'
+        owner: root
+        group: root
+        content: |
+          Types: deb
+          URIs: https://download.docker.com/linux/ubuntu
+          Suites: {{ ansible_distribution_release }}
+          Components: stable
+          Architectures: {{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' if ansible_architecture == 'aarch64' else ansible_architecture }}
+          Signed-By: /etc/apt/keyrings/docker.asc
+
+    - name: Update apt cache for Docker repository
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install Docker and plugins
+      ansible.builtin.apt:
+        pkg:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: latest
+        update_cache: true
+        cache_valid_time: '{{ 3600 * 24 }}'

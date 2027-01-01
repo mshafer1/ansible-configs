@@ -1,0 +1,9 @@
+- name: Detect if lbu is configured
+  ansible.builtin.stat:
+    path: /etc/lbu/lbu.conf
+  register: lbu_conf
+- name: Commit changes
+  become: true
+  community.general.lbu:
+    commit: true
+  when: lbu_conf.stat.exists
