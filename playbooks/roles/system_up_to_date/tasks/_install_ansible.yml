@@ -4,16 +4,15 @@
     name:
       - py3-packaging
       - py3-pip
+      - py3-venv
     state: present
   when: ansible_os_family == 'Alpine'
 
 - name: Install ansible using pipx as root
   become: true
-  ansible.builtin.pip:
+  ansible.builtin.package:
     name: pipx
-    executable: pip
-  environment: 
-    PIP_BREAK_SYSTEM_PACKAGES: "1"
+    state: present
 
 - name: Install ansible using pipx
   become: true

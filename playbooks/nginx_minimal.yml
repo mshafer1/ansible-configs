@@ -1,6 +1,8 @@
 ---
 
 - name: Configure nginx servers
-  hosts: nginx_minimal
+  hosts: 
+    - nginx_minimal
+    - nginx
   roles:
     - role: nginx_minimal
