@@ -1,1 +1,2 @@
 using_docker: false
+_cloudflare_tunnel_token: '{{ cloudflare_tunnel_token | mandatory }}'
